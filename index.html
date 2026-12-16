@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -49,6 +49,8 @@
             flex-direction: column;
             z-index: 9999;
             transition: all 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+            padding: 20px;
+            text-align: center;
         }
 
         .open-screen.hide {
@@ -91,11 +93,11 @@
 
         /* GLOBAL NAVBAR */
         .navbar {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-color);
             box-shadow: 0 2px 12px rgba(28, 37, 48, 0.05);
-            padding: 20px 50px;
+            padding: 16px 50px;
             font-size: 28px;
             color: var(--text-main);
             font-weight: 700;
@@ -106,29 +108,61 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 15px;
         }
 
-        .navbar span {
+        .brand-logo {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .brand-logo span {
             color: var(--primary-neon);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-tab {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .nav-tab:hover, .nav-tab.active-tab {
+            color: var(--primary-neon);
+            background: rgba(200, 39, 44, 0.07);
+            border-color: rgba(200, 39, 44, 0.25);
         }
 
         /* HERO SECTION */
         .hero {
-            height: 450px;
-            background: linear-gradient(180deg, rgba(15,23,33,0.35) 0%, var(--navy) 100%), url("https://www.singaporetech.edu.sg/sites/default/files/2022-04/mechanical-engineering.jpg") center/cover no-repeat;
+            height: 400px;
+            background: linear-gradient(180deg, rgba(15,23,33,0.4) 0%, var(--navy) 100%), url("https://www.singaporetech.edu.sg/sites/default/files/2022-04/mechanical-engineering.jpg") center/cover no-repeat;
             display: flex;
             justify-content: center;
             align-items: center;
             text-align: center;
             position: relative;
+            padding: 0 20px;
         }
 
         .hero-content h1 {
-            font-size: 56px;
+            font-size: 54px;
             font-weight: 700;
             letter-spacing: 4px;
             text-transform: uppercase;
-            background: linear-gradient(to right, #fff, #888);
+            background: linear-gradient(to right, #fff, #cbd5e1);
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -137,8 +171,8 @@
 
         .hero-content p {
             font-size: 18px;
-            color: var(--primary-neon);
-            letter-spacing: 5px;
+            color: #ff6b6f;
+            letter-spacing: 4px;
             margin-top: 10px;
             text-transform: uppercase;
             font-weight: 600;
@@ -147,7 +181,7 @@
         /* PAGE CONTROL */
         .page {
             display: none;
-            animation: fadeIn 0.8s ease forwards;
+            animation: fadeIn 0.6s ease forwards;
         }
 
         #page1 { display: block; }
@@ -159,14 +193,16 @@
 
         /* SECTION LAYOUT */
         .section {
-            padding: 60px 10%;
+            padding: 60px 8%;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
         .section-title {
-            font-size: 36px;
+            font-size: 34px;
             font-weight: 700;
             letter-spacing: 2px;
-            margin-bottom: 40px;
+            margin-bottom: 35px;
             position: relative;
             display: inline-block;
         }
@@ -175,9 +211,221 @@
             content: '';
             position: absolute;
             bottom: -8px; left: 0;
-            width: 50%; height: 3px;
+            width: 55%; height: 3px;
             background: var(--primary-neon);
             box-shadow: 0 0 10px var(--primary-neon);
+        }
+
+        /* PAGE 1: CATALOG POSTER & CORPORATE PROFILE SHOWCASE */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 35px;
+            align-items: stretch;
+        }
+
+        .poster-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 12px 32px rgba(28, 37, 48, 0.08);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .poster-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 40px rgba(200, 39, 44, 0.14);
+            border-color: rgba(200, 39, 44, 0.35);
+        }
+
+        .poster-wrapper {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            cursor: zoom-in;
+        }
+
+        .poster-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .poster-wrapper:hover img {
+            transform: scale(1.02);
+        }
+
+        .zoom-hint {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(15, 23, 33, 0.85);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .poster-caption {
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 0 4px;
+        }
+
+        .standard-pill {
+            background: rgba(200, 39, 44, 0.08);
+            color: var(--primary-neon);
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .profile-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .modern-footer-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary-neon);
+            padding: 32px 35px;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(28, 37, 48, 0.06);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .footer-title {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+            color: var(--navy);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 15px;
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .info-item i {
+            color: var(--primary-neon);
+            font-size: 17px;
+            margin-top: 4px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .line-neon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #06C755;
+            color: white;
+            padding: 13px 26px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.8px;
+            margin-top: 10px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(6, 199, 85, 0.28);
+        }
+
+        .line-neon-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(6, 199, 85, 0.45);
+        }
+
+        /* 9 LAB SCOPES CARD */
+        .lab-scope-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px 32px;
+            box-shadow: 0 12px 32px rgba(28, 37, 48, 0.06);
+            flex-grow: 1;
+        }
+
+        .lab-scope-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .lab-scope-header h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: 0.5px;
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .lab-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+            transition: 0.25s;
+        }
+
+        .lab-item:hover {
+            border-color: var(--primary-neon);
+            background: #fff5f5;
+            transform: translateY(-2px);
+        }
+
+        .lab-item i {
+            color: var(--primary-neon);
+            font-size: 16px;
+            width: 22px;
+            text-align: center;
+            flex-shrink: 0;
         }
 
         /* MODERN GRID PRODUCTS */
@@ -205,9 +453,10 @@
             content: '';
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(45deg, transparent, rgba(255,42,42,0.1), transparent);
+            background: linear-gradient(45deg, transparent, rgba(200,39,44,0.08), transparent);
             transform: translateX(-100%);
             transition: 0.6s;
+            pointer-events: none;
         }
 
         .modern-card:hover::before {
@@ -215,7 +464,7 @@
         }
 
         .modern-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-8px);
             border-color: var(--primary-neon);
             box-shadow: 0 14px 30px rgba(200, 39, 44, 0.14);
         }
@@ -236,17 +485,17 @@
         }
 
         .modern-card:hover .card-image-box img {
-            transform: scale(1.1);
+            transform: scale(1.08);
         }
 
         .clickable-img {
-            cursor: pointer;
+            cursor: zoom-in;
         }
 
         .card-badge {
             position: absolute;
             top: 15px; right: 15px;
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             border: 1px solid var(--primary-neon);
             color: var(--primary-neon);
             padding: 4px 12px;
@@ -270,7 +519,7 @@
             font-size: 22px;
             font-weight: 600;
             margin-bottom: 8px;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
 
         .card-body p {
@@ -278,7 +527,7 @@
             font-size: 14px;
             line-height: 1.5;
             margin-bottom: 20px;
-            font-weight: 300;
+            font-weight: 400;
         }
 
         .card-body ul {
@@ -301,8 +550,8 @@
             font-weight: 900;
             position: absolute;
             left: 0;
-            top: 2px;
-            font-size: 11px;
+            top: 3px;
+            font-size: 10px;
             color: var(--primary-neon);
         }
 
@@ -326,85 +575,10 @@
             transform: translateX(5px);
         }
 
-        /* FUTURISTIC INFO FOOTER */
-        .footer-section {
-            background: linear-gradient(180deg, transparent, #e4e8ec);
-            padding: 60px 10%;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .modern-footer-card {
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-left: 4px solid var(--primary-neon);
-            padding: 40px;
-            border-radius: 16px;
-            max-width: 1000px;
-            margin: 0 auto;
-            box-shadow: 0 20px 40px rgba(28, 37, 48, 0.08);
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-        }
-
-        @media (max-width: 768px) {
-            .footer-grid { grid-template-columns: 1fr; gap: 20px;}
-        }
-
-        .footer-title {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
-        }
-
-        .info-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 15px;
-            margin-bottom: 18px;
-            font-size: 15px;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        .info-item i {
-            color: var(--primary-neon);
-            font-size: 18px;
-            margin-top: 4px;
-            width: 20px;
-            text-align: center;
-        }
-
-        .line-neon-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: #06C755;
-            color: white;
-            padding: 14px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 16px;
-            letter-spacing: 1px;
-            margin-top: 15px;
-            transition: 0.3s;
-            box-shadow: 0 5px 15px rgba(6, 199, 85, 0.3);
-        }
-
-        .line-neon-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(6, 199, 85, 0.5);
-        }
-
         /* NAVIGATION BUTTONS */
         .nav-actions {
             text-align: center;
-            padding: 40px 0;
+            padding: 20px 0 60px;
             display: flex;
             justify-content: center;
             gap: 15px;
@@ -413,7 +587,7 @@
 
         .glow-btn {
             padding: 15px 35px;
-            background: transparent;
+            background: #ffffff;
             border: 2px solid var(--primary-neon);
             color: var(--primary-neon);
             font-size: 16px;
@@ -423,7 +597,7 @@
             border-radius: 8px;
             cursor: pointer;
             transition: 0.3s;
-            box-shadow: 0 0 15px rgba(200, 39, 44, 0.12);
+            box-shadow: 0 4px 15px rgba(200, 39, 44, 0.12);
             display: inline-flex;
             align-items: center;
             gap: 10px;
@@ -439,8 +613,8 @@
         /* ANIMATION DELAY FADE UP */
         .fade-in-up {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+            transform: translateY(25px);
+            transition: all 0.55s cubic-bezier(0.165, 0.84, 0.44, 1);
         }
 
         .fade-in-up.active {
@@ -455,64 +629,102 @@
             z-index: 10000;
             left: 0; top: 0;
             width: 100%; height: 100%;
-            background-color: rgba(5, 5, 5, 0.95);
+            background-color: rgba(10, 15, 22, 0.92);
             backdrop-filter: blur(8px);
             justify-content: center;
             align-items: center;
+            padding: 20px;
         }
 
         .modal-content {
             margin: auto;
             display: block;
-            max-width: 90%;
-            max-height: 85vh;
+            max-width: 92%;
+            max-height: 90vh;
             border-radius: 12px;
             border: 2px solid var(--primary-neon);
-            box-shadow: 0 0 40px var(--primary-glow);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
             object-fit: contain;
-            animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: #ffffff;
+            animation: zoomIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         @keyframes zoomIn {
-            from { transform: scale(0.8); opacity: 0; }
+            from { transform: scale(0.88); opacity: 0; }
             to { transform: scale(1); opacity: 1; }
         }
 
         .close-modal {
             position: absolute;
-            top: 25px; right: 40px;
+            top: 20px; right: 30px;
             color: #fff;
-            font-size: 36px;
+            font-size: 32px;
             font-weight: bold;
             cursor: pointer;
             transition: 0.3s;
-            width: 50px; height: 50px;
+            width: 46px; height: 46px;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 50%;
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
         }
 
         .close-modal:hover {
-            color: var(--primary-neon);
-            background: rgba(255, 42, 42, 0.1);
+            color: #fff;
+            background: var(--primary-neon);
             border-color: var(--primary-neon);
-            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        /* RESPONSIVE BREAKPOINTS */
+        @media (max-width: 1050px) {
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+            .poster-card {
+                max-width: 520px;
+                margin: 0 auto;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 14px 20px;
+                font-size: 22px;
+                flex-direction: column;
+            }
+            .hero { height: 320px; }
+            .hero-content h1 { font-size: 36px; }
+            .open-screen h1 { font-size: 42px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 20px; }
+            .lab-grid { grid-template-columns: repeat(2, 1fr); }
+            .section { padding: 40px 5%; }
+        }
+
+        @media (max-width: 480px) {
+            .lab-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
+    <!-- INTRO SCREEN -->
     <div class="open-screen" id="open">
         <h1>M3B MACHINE</h1>
         <button class="open-btn" onclick="enterSite()">Enter Platform</button>
     </div>
 
+    <!-- PAGE 1: CORPORATE PROFILE & CATALOG POSTER -->
     <div id="page1" class="page">
         <div class="navbar">
-            <div>M3B <span>MACHINE</span></div>
+            <div class="brand-logo" onclick="showPage1()">M3B <span>MACHINE</span></div>
+            <div class="nav-menu">
+                <button class="nav-tab active-tab" onclick="showPage1()">Home</button>
+                <button class="nav-tab" onclick="showPage2()">Catalog</button>
+                <button class="nav-tab" onclick="showPage3()">Portfolio</button>
+            </div>
         </div>
         
         <div class="hero">
@@ -522,51 +734,76 @@
             </div>
         </div>
 
-        <div class="footer-section">
-            <div class="modern-footer-card">
-                <div class="footer-grid">
-                    <div>
-                        <h2 class="footer-title">Corporate Profile</h2>
-                        <div class="info-item">
-                            <i class="fa-solid fa-building"></i>
-                            <div><strong>M3B Corporation Co.,Ltd</strong></div>
-                        </div>
-                        <div class="info-item">
-                            <i class="fa-solid fa-user"></i>
-                            <div>Authorized Contact: Kittiphat Worasitkitikul</div>
-                        </div>
-                        <div class="info-item">
-                            <i class="fa-solid fa-location-dot"></i>
-                            <div>657/55 Charansanitwong Rd., Arun Amarin, Bangkok Noi, Bangkok 10700, Thailand</div>
+        <div class="section">
+            <h2 class="section-title">Company Overview & Catalog</h2>
+
+            <div class="overview-grid">
+                <!-- LEFT COLUMN: PRODUCT CATALOG POSTER -->
+                <div class="poster-card fade-in-up active">
+                    <div class="poster-wrapper" onclick="openImage('catalog-poster.jpg')">
+                        <img src="catalog-poster.jpg" alt="M3B Corporation Product Catalog"
+                             onerror="this.onerror=null; this.src='https://via.placeholder.com/600x850/ffffff/1c2530?text=M3B+Product+Catalog+(catalog-poster.jpg)';">
+                        <div class="zoom-hint">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i> คลิกเพื่อขยายดูรายละเอียด
                         </div>
                     </div>
-                    <div>
-                        <h2 class="footer-title">Direct Channels</h2>
-                        <div class="info-item">
-                            <i class="fa-solid fa-phone"></i>
-                            <div>Tel: 096-328-9541<br>Mobile: 097-224-5459</div>
-                        </div>
-                        <div class="info-item">
-                            <i class="fa-solid fa-envelope"></i>
-                            <div>swt2550@gmail.com<br>kessirin.wora@gmail.com</div>
-                        </div>
-                        <!-- แก้ไขลิงก์ LINE ใหม่ตรงนี้ -->
-                        <a href="https://line.me/ti/p/ใส่ลิงก์LINEใหม่ที่นี่" target="_blank" rel="noopener noreferrer" class="line-neon-btn">
-                            <i class="fab fa-line" style="font-size: 22px;"></i> Connect via LINE
-                        </a>
+                    <div class="poster-caption">
+                        <span>M3B Product Catalog</span>
+                        <span class="standard-pill">ASTM / ISO / EN</span>
                     </div>
                 </div>
-            </div>
-        </div>
+
+                <!-- RIGHT COLUMN: CORPORATE INFO + 9 LAB SCOPES -->
+                <div class="profile-stack">
+                    <div class="modern-footer-card fade-in-up active">
+                        <div class="footer-grid">
+                            <div>
+                                <h2 class="footer-title">Corporate Profile</h2>
+                                <div class="info-item">
+                                    <i class="fa-solid fa-building"></i>
+                                    <div><strong>M3B Corporation Co.,Ltd</strong><br>บริษัท เอ็ม.3.บี. จำกัด (สำนักงานใหญ่)</div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fa-solid fa-user"></i>
+                                    <div>Authorized Contact: กิตติพัทธ์ วรสิทธิ์กิติกุล<br>(Kittiphat Worasitkitikul)</div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <div>657/55 ถนนจรัญสนิทวงศ์ แขวงอรุณอมรินทร์ เขตบางกอกน้อย กรุงเทพมหานคร 10700</div>
+                                </div>
+                            </div>
+                            <div>
+                                <h2 class="footer-title">Direct Channels</h2>
+                                <div class="info-item">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <div>Tel: 096-328-9541<br>Mobile: 097-224-5459</div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <div>swt2550@gmail.com<br>kessirin.wora@gmail.com</div>
+                                </div>
+                                <a href="https://line.me/ti/p/~m3b2026" target="_blank" rel="noopener noreferrer" class="line-neon-btn">
+                                    <i class="fab fa-line" style="font-size: 22px;"></i> Add LINE: m3b2026
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
 
         <div class="nav-actions">
             <button class="glow-btn" onclick="showPage2()">Explore Equipment Catalog <i class="fa-solid fa-arrow-right"></i></button>
         </div>
     </div>
 
+    <!-- PAGE 2: EQUIPMENT CATALOG -->
     <div id="page2" class="page">
         <div class="navbar">
-            <div>M3B <span>MACHINE</span></div>
+            <div class="brand-logo" onclick="showPage1()">M3B <span>MACHINE</span></div>
+            <div class="nav-menu">
+                <button class="nav-tab" onclick="showPage1()">Home</button>
+                <button class="nav-tab active-tab" onclick="showPage2()">Catalog</button>
+                <button class="nav-tab" onclick="showPage3()">Portfolio</button>
+            </div>
         </div>
 
         <div class="hero">
@@ -592,12 +829,14 @@
                     </div>
                 </a>
 
-                <!-- เพิ่ม Giatec Scientific แทนที่ ST-1004 System -->
-               <a href="https://www.giatecscientific.com/" target="_blank" rel="noopener noreferrer" class="modern-card fade-in-up">
-                    <div class="card-image-box">
+                <a href="https://www.giatecscientific.com/" target="_blank" rel="noopener noreferrer" class="modern-card fade-in-up">
+                    <div class="card-image-box" style="background: #ffffff; display: flex; align-items: center; justify-content: center; padding: 25px;">
                         <span class="card-badge">Smart NDT</span>
-                        <img src="giatec.jpg" alt="Giatec Scientific"
-                             style="object-fit: contain; padding: 28px; background: #ffffff;">
+                        <svg viewBox="0 0 310 90" style="width: 85%; max-width: 230px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 31 20.8 A 28 28 0 1 1 42.6 72.9" fill="none" stroke="#19b819" stroke-width="14"/>
+                            <path d="M 39.1 57.7 A 14 14 0 0 1 43.8 31.1" fill="none" stroke="#0a6b0a" stroke-width="12"/>
+                            <text x="98" y="60" font-family="'Segoe UI', Arial, sans-serif" font-weight="600" font-size="44" letter-spacing="7" fill="#107c14">GIATEC</text>
+                        </svg>
                     </div>
                     <div class="card-body">
                         <h3>Giatec Scientific</h3>
@@ -621,7 +860,7 @@
                 <a href="https://www.hira.com.tr/en" target="_blank" rel="noopener noreferrer" class="modern-card fade-in-up">
                     <div class="card-image-box">
                         <span class="card-badge">Testing Machine</span>
-                        <img src="https://www.hira.com.tr/Assets/img/enLogo.png" alt="HIRA">
+                        <img src="https://www.hira.com.tr/Assets/img/enLogo.png" alt="HIRA" style="object-fit: contain; padding: 25px; background: #ffffff;">
                     </div>
                     <div class="card-body">
                         <h3>HIRA Testing</h3>
@@ -633,7 +872,7 @@
                 <a href="https://moticmicroscopes.com/" target="_blank" rel="noopener noreferrer" class="modern-card fade-in-up">
                     <div class="card-image-box">
                         <span class="card-badge">Microscope</span>
-                        <img src="https://mikroskopshop.ch/shop/ProdukteDetails/logos/Motic-Logo-900-900.jpg" alt="Motic">
+                        <img src="https://mikroskopshop.ch/shop/ProdukteDetails/logos/Motic-Logo-900-900.jpg" alt="Motic" style="object-fit: contain; padding: 20px; background: #ffffff;">
                     </div>
                     <div class="card-body">
                         <h3>Motic AE 2000</h3>
@@ -645,7 +884,7 @@
                 <a href="https://www.whrsm.net/" target="_blank" rel="noopener noreferrer" class="modern-card fade-in-up">
                     <div class="card-image-box">
                         <span class="card-badge">Platform</span>
-                        <img src="https://ueeshop.ly200-cdn.com/u_file/UPAA/UPAA075/2109/photo/1a8a793f37.png" alt="WHRSM">
+                        <img src="https://ueeshop.ly200-cdn.com/u_file/UPAA/UPAA075/2109/photo/1a8a793f37.png" alt="WHRSM" style="object-fit: contain; padding: 20px; background: #ffffff;">
                     </div>
                     <div class="card-body">
                         <h3>WHRSM Integration</h3>
@@ -657,7 +896,7 @@
                 <a href="https://www.baq.de/template.cgi?page=start&lang=en" target="_blank" rel="noopener noreferrer" class="modern-card fade-in-up">
                     <div class="card-image-box">
                         <span class="card-badge">Automation</span>
-                        <img src="https://www.baq.de/mobile/templates/pic/bq_logo_gross.jpg" alt="BAQ">
+                        <img src="https://www.baq.de/mobile/templates/pic/bq_logo_gross.jpg" alt="BAQ" style="object-fit: contain; padding: 20px; background: #ffffff;">
                     </div>
                     <div class="card-body">
                         <h3>BAQ Systems</h3>
@@ -681,7 +920,7 @@
                 <a href="https://nabertherm.com/en/products/laboratory/muffle-furnaces" target="_blank" rel="noopener noreferrer" class="modern-card fade-in-up">
                     <div class="card-image-box">
                         <span class="card-badge">Furnace</span>
-                        <img src="https://www.cerealtester.com/images/nabertherm_logo.gif" alt="Nabertherm">
+                        <img src="https://www.cerealtester.com/images/nabertherm_logo.gif" alt="Nabertherm" style="object-fit: contain; padding: 25px; background: #ffffff;">
                     </div>
                     <div class="card-body">
                         <h3>Nabertherm</h3>
@@ -705,7 +944,7 @@
                 <a href="http://www.forsentek.com/product.html" target="_blank" rel="noopener noreferrer" class="modern-card fade-in-up">
                     <div class="card-image-box">
                         <span class="card-badge">Sensors</span>
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvIIqpiAO01l7bqtfzGeRoQQDLz9phpyGtPg&s" alt="Forsentek">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvIIqpiAO01l7bqtfzGeRoQQDLz9phpyGtPg&s" alt="Forsentek" style="object-fit: contain; padding: 20px; background: #ffffff;">
                     </div>
                     <div class="card-body">
                         <h3>Forsentek</h3>
@@ -747,9 +986,15 @@
         </div>
     </div>
 
+    <!-- PAGE 3: SITE REFERENCE & PORTFOLIO -->
     <div id="page3" class="page">
         <div class="navbar">
-            <div>M3B <span>MACHINE</span></div>
+            <div class="brand-logo" onclick="showPage1()">M3B <span>MACHINE</span></div>
+            <div class="nav-menu">
+                <button class="nav-tab" onclick="showPage1()">Home</button>
+                <button class="nav-tab" onclick="showPage2()">Catalog</button>
+                <button class="nav-tab active-tab" onclick="showPage3()">Portfolio</button>
+            </div>
         </div>
 
         <div class="hero">
@@ -813,9 +1058,8 @@
                 </div>
 
                 <div class="modern-card fade-in-up">
-                    <div class="card-image-box" style="height: 300px;">
+                    <div class="card-image-box" style="height: 240px;">
                         <span class="card-badge">Site Track 04</span>
-                        <!-- วางโค้ด data:image/jpeg;base64,... เดิมของ Site Track 04 ใน src ด้านล่างนี้ -->
                         <img src="4.png" alt="Industrial Machinery Track 4" class="clickable-img" onclick="openImage(this.src)">
                     </div>
                     <div class="card-body">
@@ -833,9 +1077,9 @@
     </div>
 
     <!-- LIGHTBOX MODAL -->
-    <div id="imageModal" class="image-modal" onclick="closeImage()">
+    <div id="imageModal" class="image-modal" onclick="if (event.target === this) closeImage()">
         <span class="close-modal" onclick="closeImage()">&times;</span>
-        <img class="modal-content" id="modalImg">
+        <img class="modal-content" id="modalImg" alt="Enlarged Preview">
     </div>
 
     <script>
@@ -844,7 +1088,7 @@
             elements.forEach((el, index) => {
                 setTimeout(() => {
                     el.classList.add('active');
-                }, index * 80);
+                }, index * 60);
             });
         }
 
@@ -857,6 +1101,7 @@
             document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
             document.getElementById('page1').style.display = 'block';
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            triggerAnimations();
         }
 
         function showPage2() {
@@ -883,6 +1128,12 @@
         function closeImage() {
             document.getElementById('imageModal').style.display = 'none';
         }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeImage();
+            }
+        });
     </script>
 </body>
 </html>
